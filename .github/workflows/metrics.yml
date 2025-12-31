@@ -1,3 +1,13 @@
+name: GitHub Metrics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: write
+
 jobs:
   metrics:
     timeout-minutes: 10
@@ -8,9 +18,6 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN }}
           user: YOUR_GITHUB_USERNAME
           template: classic
-          base: header, activity, repositories
-          plugin_activity: yes
-          plugin_languages: yes
-          plugin_repositories: yes
+          base: header, activity
           config_display: large
           config_timezone: America/Chicago
